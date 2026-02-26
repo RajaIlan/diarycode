@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Note</title>
+</head>
+<body>
+
+<h1>Edit Note</h1>
+
+<form action="/update/{{ note.id }}" method="post">
+    
+    <label>Title:</label><br>
+    <input type="text" name="title" value="{{ note.title }}" style="width:400px;" required><br><br>
+
+    <label>Content:</label><br>
+    <textarea name="content" rows="15" cols="80">{{ note.content }}</textarea><br><br>
+
+    <button type="submit">Update</button>
+</form>
+
+<br>
+<a href="/note/{{ note.id }}">Cancel</a>
+
+</body>
+</html>

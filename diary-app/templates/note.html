@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ note.title }}</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        .top-bar {
+            margin-bottom: 20px;
+        }
+
+        .top-bar a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: blue;
+            font-weight: bold;
+        }
+
+        .meta {
+            color: gray;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <a href="/">← Back</a>
+    <a href="/edit/{{ note.id }}">✏ Edit</a>
+</div>
+
+<h1>{{ note.title }}</h1>
+
+<div class="meta">
+    <div><strong>Created:</strong> {{ note.created_at }}</div>
+    <div><strong>Last Modified:</strong> {{ note.updated_at }}</div>
+</div>
+
+<hr>
+
+<a href="/logout">Logout</a>
+<hr>
+
+<pre>{{ note.content }}</pre>
+
+{% if note.file_path %}
+    <hr>
+    <h3>Attachment:</h3>
+    <img src="{{ note.file_path }}" width="500">
+{% endif %}
+
+</body>
+</html>

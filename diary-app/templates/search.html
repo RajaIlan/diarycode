@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .note {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 0 5px #ccc;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .back {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<a href="/" class="back">← Back to Home</a>
+
+<h1>Search Results for "{{ keyword }}"</h1>
+
+{% if results %}
+    {% for note in results %}
+        <div class="note">
+            <h3>
+                <a href="/note/{{ note.id }}">{{ note.title }}</a>
+            </h3>
+            <p>{{ note.content[:200] }}...</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No notes found.</p>
+{% endif %}
+
+</body>
+</html>

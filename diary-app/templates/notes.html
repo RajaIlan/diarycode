@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pandiarajan Diary</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            background: #ddd;
+            margin-right: 5px;
+        }
+
+        .tabs button.active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll(".tab-content");
+            const buttons = document.querySelectorAll(".tabs button");
+
+            tabs.forEach(tab => tab.classList.remove("active"));
+            buttons.forEach(btn => btn.classList.remove("active"));
+
+            document.getElementById(tabName).classList.add("active");
+            document.getElementById(tabName + "-btn").classList.add("active");
+        }
+
+        window.onload = function () {
+            showTab("note");
+        };
+    </script>
+</head>
+
+<body>
+
+<h1>Pandiarajan Diary</h1>
+
+<div class="tabs">
+    <button id="note-btn" onclick="showTab('note')">Take Note</button>
+    <button id="search-btn" onclick="showTab('search')">Search</button>
+</div>
+
+<!-- ===================== -->
+<!-- TAKE NOTE TAB -->
+<!-- ===================== -->
+<div id="note" class="tab-content">
+    <h2>Create New Note</h2>
+
+    <form action="/create" method="post" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="Note Title" required>
+
+        <textarea name="content" placeholder="Write your code, commands, or notes here..."></textarea>
+
+        <br><br>
+        <input type="file" name="file">
+        <br><br>
+
+        <button type="submit">Save Note</button>
+    </form>
+</div>
+
+<!-- ===================== -->
+<!-- SEARCH TAB -->
+<!-- ===================== -->
+<div id="search" class="tab-content">
+    <h2>Search Notes</h2>
+
+    <form action="/search" method="get">
+        <input type="text" name="keyword" placeholder="Enter keyword">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+</body>
+</html>
